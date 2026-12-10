@@ -81,7 +81,7 @@ const PopularAnimalsPage = () => {
         return;
       }
     },
-    [dispatch],
+    [dispatch]
   );
 
   useWebSocket(handleWebSocketMessage);
@@ -114,7 +114,7 @@ const PopularAnimalsPage = () => {
     .sort(
       (a, b) =>
         new Date(b.createdAt ?? 0).getTime() -
-        new Date(a.createdAt ?? 0).getTime(),
+        new Date(a.createdAt ?? 0).getTime()
     );
 
   if (loading && animals.length === 0) {
@@ -141,7 +141,7 @@ const PopularAnimalsPage = () => {
               .map((relation) => relation.category_id);
 
             const animalCategories = categories.filter((category) =>
-              relatedCategoryIds.includes(category.id),
+              relatedCategoryIds.includes(category.id)
             );
 
             return (
@@ -183,3 +183,4 @@ const PopularAnimalsPage = () => {
 };
 
 export default PopularAnimalsPage;
+

@@ -1,32 +1,58 @@
-# React + TypeScript + Vite
+# Pet Shop
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A pet shop web application with two parts: an **admin panel**, where pets and categories are managed, and a **shop**, where customers browse pets, save them to a wishlist and buy them.
 
-Currently, two official plugins are available:
+## Related repositories
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Frontend (this repo): https://github.com/khato21/pet-shop-frontend
+- Backend: https://github.com/khato21/pet-shop
+- WebSocket server: https://github.com/khato21/pet-shop-websocket
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Admin panel
 
-## Expanding the Oxlint configuration
+- Create, read, update and delete **pets** (name, price in USD and GEL, description, popularity, stock)
+- Create, read, update and delete **categories**
+- Add pets to categories and remove them
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+### Shop
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- **Home page** with a slider of popular pets and an About Us section
+- Pages for all pets and all categories, each with a detail page
+- **Cart** with quantity control; the maximum quantity is limited by the pet's stock
+- **Checkout** with a "Buy now" button (purchase simulation): it clears the cart and reduces the stock
+- **Wishlist** saved in localStorage; single pets or the whole list can be moved to the cart (pets out of stock are not added, and an error notification is shown)
+- Prices converted between GEL and USD with the Bank of Georgia API
+
+## Extra features (beyond the assignment)
+
+1. **Two-way real-time sync with WebSocket.** Changes made in the admin panel already appeared in the shop instantly, but sales in the shop showed up in the admin panel only after a page refresh. I added a WebSocket connection, so stock and sales are now updated on both sides without refreshing.
+2. **Dynamic popular-pets slider.** The assignment required a slider with 5 popular pets. Without changing that rule, I made the slider show the best-selling pets among the popular ones and update as sales change, so it doesn't always show the same pets.
+
+## Tech stack
+
+- React
+- TypeScript
+- Redux (cart and wishlist state)
+- styled-components (admin panel)
+- CSS Modules (shop)
+- Swiper (slider)
+- react-toastify (notifications)
+- localStorage (wishlist)
+- REST API
+- WebSocket
+- Bank of Georgia API (currency conversion)
+
+## Getting started
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The backend and the WebSocket server need to be running as well (see the repositories above).
+
+## Screenshots
+
+<!-- Add screenshots here -->

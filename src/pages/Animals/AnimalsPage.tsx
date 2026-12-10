@@ -16,7 +16,6 @@ import { useWebSocket } from "../../hooks/useWebSocket";
 import type { WebSocketMessage } from "../../interfaces/websocket.interface";
 
 import styles from "./AnimalsPage.module.css";
-
 const AnimalsPage = () => {
   const dispatch = useAppDispatch();
 
@@ -78,11 +77,11 @@ const AnimalsPage = () => {
         const isInCart = cart.some((item) => item.animal.id === message.id);
 
         const isInWishlist = wishlist.some(
-          (item) => item.animal.id === message.id,
+          (item) => item.animal.id === message.id
         );
 
         const updatedAnimal = await dispatch(
-          getAnimalById(message.id),
+          getAnimalById(message.id)
         ).unwrap();
 
         dispatch(updateCartAnimal(updatedAnimal));
@@ -95,11 +94,11 @@ const AnimalsPage = () => {
             toast.success(`${updatedAnimal.name} is back in stock!`);
           } else if (updatedAnimal.stock > oldAnimal.stock) {
             toast.info(
-              `${updatedAnimal.name} stock increased to ${updatedAnimal.stock}`,
+              `${updatedAnimal.name} stock increased to ${updatedAnimal.stock}`
             );
           } else {
             toast.info(
-              `${updatedAnimal.name} stock updated to ${updatedAnimal.stock}`,
+              `${updatedAnimal.name} stock updated to ${updatedAnimal.stock}`
             );
           }
         }
@@ -113,7 +112,7 @@ const AnimalsPage = () => {
         (message.action === "CREATE" || message.action === "DELETE")
       ) {
         console.log(
-          `Animal category relation ${message.action.toLowerCase()}d via WebSocket`,
+          `Animal category relation ${message.action.toLowerCase()}d via WebSocket`
         );
 
         dispatch(getAnimalWithCategories(true));
@@ -121,7 +120,7 @@ const AnimalsPage = () => {
         return;
       }
     },
-    [animals, cart, wishlist, dispatch],
+    [animals, cart, wishlist, dispatch]
   );
 
   useWebSocket(handleWebSocketMessage);
@@ -160,7 +159,7 @@ const AnimalsPage = () => {
   const sortedAnimals = [...animals].sort(
     (a, b) =>
       new Date(b.createdAt ?? 0).getTime() -
-      new Date(a.createdAt ?? 0).getTime(),
+      new Date(a.createdAt ?? 0).getTime()
   );
 
   return (
@@ -177,7 +176,7 @@ const AnimalsPage = () => {
               .map((relation) => relation.category_id);
 
             const animalCategories = categories.filter((category) =>
-              relatedCategoryIds.includes(category.id),
+              relatedCategoryIds.includes(category.id)
             );
 
             return (
