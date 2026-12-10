@@ -1,16 +1,16 @@
 # Pet Shop
 
-A pet shop web application with two parts: an **admin panel**, where pets and categories are managed, and a **shop**, where customers browse pets, save them to a wishlist and buy them.
+A pet shop web application with two parts: an **admin panel**, where pets and categories are managed, and a **shop**, where customers browse pets, save them to a wishlist and buy them. This repository is the **shop**.
 
 ## Related repositories
 
-- Frontend (this repo): https://github.com/khato21/pet-shop-frontend
-- Backend: https://github.com/khato21/pet-shop
+- Shop (this repo): https://github.com/khato21/pet-shop-frontend
+- Admin panel: https://github.com/khato21/pet-shop
 - WebSocket server: https://github.com/khato21/pet-shop-websocket
 
 ## Features
 
-### Admin panel
+### Admin panel ([separate repository](https://github.com/khato21/pet-shop))
 
 - Create, read, update and delete **pets** (name, price in USD and GEL, description, popularity, stock)
 - Create, read, update and delete **categories**
@@ -35,8 +35,8 @@ A pet shop web application with two parts: an **admin panel**, where pets and ca
 - React
 - TypeScript
 - Redux (cart and wishlist state)
-- styled-components (admin panel)
 - CSS Modules (shop)
+- styled-components (admin panel)
 - Swiper (slider)
 - react-toastify (notifications)
 - localStorage (wishlist)
@@ -51,7 +51,7 @@ npm install
 npm run dev
 ```
 
-The backend and the WebSocket server need to be running as well (see the repositories above).
+The API server and the WebSocket server need to be running as well (see the repositories above).
 
 ## Screenshots
 
